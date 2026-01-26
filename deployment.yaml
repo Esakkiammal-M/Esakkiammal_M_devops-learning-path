@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-chat
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-chat
+  template:
+    metadata:
+      labels:
+        app: devops-chat
+    spec:
+      containers:
+      - name: devops-chat
+        image: devops-chat:latest
+        ports:
+        - containerPort: 3000
