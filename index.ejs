@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<title>DevOps Chat App</title>
+<style>
+body{background:#1a1a2e}
+.chat{height:500px;overflow:auto}
+</style>
+</head>
+<body class="text-white p-5">
+
+<div class="container">
+<h1 class="text-center mb-4">🚀 COMPLETE DEVOPS CHAT</h1>
+
+<div class="row">
+<div class="col-md-3">
+<div class="card bg-dark">
+<div class="card-body">
+<h5>Users: <span id="userCount">0</span></h5>
+<input id="username" class="form-control mb-3" placeholder="Your Name">
+<button id="join" class="btn btn-success w-100 mb-3">Join Chat</button>
+<small>VSCode ✓ Node ✓ Docker ✓ Jenkins ✓ K8s ✓</small>
+</div>
+</div>
+</div>
+
+<div class="col-md-9">
+<div id="chatArea" class="card bg-dark d-none">
+<div id="messages" class="chat p-3 bg-secondary"></div>
+<div class="card-footer">
+<div class="input-group">
+<input id="message" class="form-control" placeholder="Type message..." disabled>
+<button id="send" class="btn btn-primary" disabled>Send</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+
+document.getElementById('join').onclick = () => {
+  socket.emit('join', username.value);
+  document.getElementById('chatArea').classList.remove('d-none');
+  message.disabled = false;
+  send.disabled = false;
+};
+
+send.onclick = () => {
+  socket.emit('message', message.value);
+  message.value = "";
+};
+
+socket.on("message", msg => {
+  const div = document.createElement("div");
+  div.className = "bg-success p-2 mb-2 rounded";
+  div.innerHTML = `<b>${msg.username}</b>: ${msg.text}`;
+  messages.appendChild(div);
+});
+
+socket.on("userCount", c => userCount.innerText = c);
+</script>
+</body>
+</html>
